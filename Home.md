@@ -1,58 +1,155 @@
-# mxjs-lite
+# mxjs-lite API Reference
 
-Lightweight Matrix protocol client. Pure ES module, no dependencies.
+> Auto-generated documentation from source code JSDoc comments
 
-## Installation
+Last updated: 4/11/2026, 10:00:00 PM
 
-```
-npm install mxjs-lite
-```
+## Coverage Statistics
 
-Or use directly from the source:
+- **Total Modules:** 21
+- **Total Methods:** 169
+- **Documentation Coverage:** 100% ✅
 
-```js
-import MxjsClient from './mxjs-lite.js';
-```
+## Modules
 
-## Quick Start
+### [AccountData](accountdata.md) — 6 methods
 
-```js
-import MxjsClient from 'mxjs-lite';
+Account data methods.
 
-const mx = new MxjsClient({ homeserver: 'https://matrix.org' });
-await mx.login('alice', 's3cr3t');
-const roomId = await mx.resolveRoomAlias('#general:matrix.org');
-await mx.joinRoom(roomId);
-await mx.sendMessage(roomId, 'Hello, world!');
-```
+### [Auth](auth.md) — 19 methods
 
-## Sync Loop
+Matrix authentication methods.
 
-```js
-let since = null;
-while (true) {
-    const data = await mx.sync(since, 30000);
-    mx.processSyncData(data);
-    since = data?.next_batch ?? since;
-}
-```
+### [BaseMxjsClient](BaseMxjsClient.md) — 4 methods
+
+### [Capabilities](capabilities.md) — 1 method
+
+Server capabilities methods.
+
+### [Devices](devices.md) — 5 methods
+
+Device management methods.
+
+### [Directory](directory.md) — 13 methods
+
+Room directory methods.
+
+### [Events](events.md) — 24 methods
+
+Room event methods for sending, editing, redacting, reacting, and fetching room events and state.
+
+### [Filter](filter.md) — 2 methods
+
+Filter API methods.
+
+### [Html](html.md) — 13 methods
+
+HTML utility methods and event inspection helpers.
+
+### [Media](media.md) — 9 methods
+
+Media upload and retrieval methods.
+
+### [Profile](profile.md) — 15 methods
+
+User profile and presence methods.
+
+### [Push](push.md) — 14 methods
+
+Push notification methods.
+
+### [Receipts](receipts.md) — 3 methods
+
+Typing notifications and read receipts.
+
+### [Rooms](rooms.md) — 14 methods
+
+Room management methods.
+
+### [RoomVersions](roomversions.md) — 7 methods
+
+Matrix room version upgrade support (MSC1501). Provides methods to upgrade a room, inspect its version, follow tombstone chains, and read predecessor information from `m.room.create`.
+
+### [Search](search.md) — 1 method
+
+Search methods.
+
+### [Spaces](spaces.md) — 7 methods
+
+Matrix Spaces support (MSC1772 / Matrix v1.2). Spaces are rooms with `type: 'm.space'` in their `m.room.create` content. Children and parents are expressed via `m.space.child` / `m.space.parent` state events.
+
+### [Sync](sync.md) — 2 methods
+
+Matrix /sync polling and sync data processing.
+
+### [SyncLoop](SyncLoop.md) — 2 methods
+
+Automatic long-poll sync loop. Depends on the {@link Sync} mixin being present in the chain.
+
+### [Threads](threads.md) — 7 methods
+
+Matrix Threads support (MSC3440 / Matrix v1.3). Threads are conversations branched off a root message using the `m.thread` relation type.
+
+### [VoIP](voip.md) — 1 method
+
+VoIP methods.
 
 ---
 
-## Pages
+## Example Workflows
 
-| Page | Description |
-|---|---|
-| [Constructor & Properties](Constructor-and-Properties) | Options, instance properties |
-| [Authentication](Authentication) | login, register, logout |
-| [Profile](Profile) | Display name, avatar |
-| [Rooms](Rooms) | Join, create, leave, moderation |
-| [Messages](Messages) | Send, edit, react, paginate |
-| [Room State](Room-State) | Name, topic, avatar, state events |
-| [Media & Sync](Media-and-Sync) | Upload, sync loop |
-| [Event System](Event-System) | on / off / emit |
-| [Events](Events) | Event payloads emitted by the client |
-| [Event Helpers](Event-Helpers) | Inspect and parse raw Matrix events |
-| [HTML Utilities](HTML-Utilities) | Mentions, sanitization |
-| [Public API](Public-API) | Unauthenticated read access |
-| [Low-level API](Low-level-API) | Raw Matrix HTTP requests |
+### Complete Authentication Flow
+```javascript
+import MxjsClient from '@litruv/mxjs-lite';
+
+const client = new MxjsClient({ homeserver: 'https://matrix.org' });
+
+// Login
+const session = await client.login('username', 'password');
+if (!session) {
+  console.error('Login failed');
+  process.exit(1);
+}
+
+console.log('Logged in as:', session.userId);
+```
+
+### Complete Room Workflow
+```javascript
+// Create a room
+const room = await client.createRoom({
+  name: 'My Chat Room',
+  visibility: 'private'
+});
+
+// Join the room
+await client.joinRoom(room.roomId);
+
+// Send a message
+const msg = await client.sendMessage(room.roomId, 'Hello, world!');
+
+// React to the message
+await client.reactToMessage(room.roomId, msg.eventId, '👋');
+```
+
+### Event Handling
+```javascript
+// Listen for new messages
+client.on('messageCreate', ({ roomId, event }) => {
+  const sender = event.sender;
+  const body = event.content.body;
+  console.log(`[${roomId}] ${sender}: ${body}`);
+});
+
+// Start syncing
+const syncData = await client.sync();
+client.processSyncData(syncData);
+```
+
+## Quick Links
+
+- [Getting Started](../examples/QuickStart.md)
+- [Basic Usage](../examples/BasicUsage.md)
+- [Advanced Examples](../examples/AdvancedExample.md)
+- [Run Example Tests](../../testing/test.js)
+
