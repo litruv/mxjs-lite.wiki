@@ -2,7 +2,7 @@
 
 > Auto-generated documentation from source code JSDoc comments
 
-Last updated: 4/11/2026, 10:00:00 PM
+Last updated: 4/11/2026, 10:27:25 PM
 
 ## Coverage Statistics
 
@@ -145,11 +145,4 @@ client.on('messageCreate', ({ roomId, event }) => {
 const syncData = await client.sync();
 client.processSyncData(syncData);
 ```
-
-## Quick Links
-
-- [Getting Started](../examples/QuickStart.md)
-- [Basic Usage](../examples/BasicUsage.md)
-- [Advanced Examples](../examples/AdvancedExample.md)
-- [Run Example Tests](../../testing/test.js)
 
