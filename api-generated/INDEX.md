@@ -2,7 +2,7 @@
 
 > Auto-generated documentation from source code JSDoc comments
 
-Last updated: 4/13/2026, 10:21:48 PM
+Last updated: 4/13/2026, 10:22:19 PM
 
 ## Coverage Statistics
 
